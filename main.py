@@ -27,6 +27,8 @@ def validate(line: str) -> list[str]:
         problems.append("entry must be exactly one sentence ending in a period")
     if not CODE_RE.search(line):
         problems.append("entry must contain a code like ERR_USB_409")
+    if line != line.strip():
+        problems.append("entry must not have leading or trailing spaces")
     return problems
 
 
